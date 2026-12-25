@@ -1,0 +1,228 @@
+/*
+ * The burrow. One unit (--u) is 10 px on a 390 px phone and on a 1440 px laptop, and grows or shrinks with the page.
+ * Places and sizes come from data/burrow.json, the same file the pictures are painted from.
+ */
+[data-mode='night'] .way-day, [data-mode='night'] .art--day, [data-mode='day'] .way-night, [data-mode='day'] .art--night { display: none; }
+.art { position: absolute; inset: 0 0 auto; pointer-events: none; }
+.art img { width: 100%; height: auto; }
+
+.burrow-wrap { container-type: inline-size; }
+.front, .room { position: relative; container-type: inline-size; }
+.front__text, .front__room, .chooser, .room__scene { --u: calc(100cqw / 39); }
+
+/* ---------------------------------------------------------------- first screen */
+.front__text { position: relative; padding: 12px 16px 0; min-height: calc(var(--u) * 14); }
+.front__text h1, .front__text p { position: relative; }
+.front__text h1 { font-size: clamp(2.3rem, 11.4cqw, 3.4rem); line-height: .93; max-width: 6.2em; }
+.front__text p { margin-top: 8px; max-width: 17.2em; font-size: 1.02rem; line-height: 1.36; }
+.front__text h1, .front__text p, .her, .her__nest, .front__sign { z-index: 2; }
+/* The way down lies over the rim of her room and fades out there: that is the door. Corridors stretch with the words between two rooms, so they are backgrounds. */
+[data-mode='night'] { --way-down: url('/art/scene/way-in-night.avif'); --corridor: url('/art/scene/way-night.avif'); }
+[data-mode='day'] { --way-down: url('/art/scene/way-in-day.avif'); --corridor: url('/art/scene/way-day.avif'); }
+.front__way { position: absolute; z-index: 1; right: 0; top: -8px; width: calc(var(--u) * 13); height: calc((100% + var(--u) * 5.6) * 22 / 19); background: var(--way-down) 0 0 / 100% 100%; }
+.front__room { position: relative; height: calc(var(--u) * 31.7); margin-top: calc(var(--u) * -1.6); }
+
+.her { position: absolute; left: 50%; bottom: calc(var(--u) * 3.3); width: calc(var(--u) * 22.6); aspect-ratio: 12.6 / 12.2; transform: translateX(-50%); }
+.her img { position: absolute; left: 50%; bottom: 0; width: 100%; max-width: none; height: auto; transform: translateX(-50%); }
+.her__sits { transform-origin: 50% 100%; }
+.her .her__sleeps { width: 112%; }
+.her__blink { position: absolute; left: 24.6%; top: 21.31%; width: 50.8%; aspect-ratio: 6.4 / 2.1; background: var(--blink) 0 0 / 100% 100%; opacity: 0; }
+.her__nest { display: none; position: absolute; left: 50%; bottom: calc(var(--u) * 3.6); width: calc(var(--u) * 25); max-width: none; transform: translateX(-50%); }
+[data-awake='yes'] .her__sleeps, [data-awake='no'] .front__room:not([data-woken]) .her__sits, .front__room[data-woken] .her__sleeps { display: none; }
+[data-awake='no'] .her__blink { display: none; }
+[data-hamster='nobody'] .her { display: none; }
+[data-hamster='nobody'] .her__nest { display: block; }
+[data-hamster='nobody'] .front__room .front__sign { display: grid; }
+
+.front__sign { display: none; position: absolute; left: calc(var(--u) * 12.4); top: calc(var(--u) * .6); width: calc(var(--u) * 24.8); aspect-ratio: 24.8 / 10.9; place-items: center; padding: calc(var(--u) * 3.7) calc(var(--u) * 1.5) calc(var(--u) * 1.3); background: url('/art/scene/sign-long-night.avif') 0 0 / 100% 100%; color: #fff0d6; font: 650 max(14px, calc(var(--u) * 1.55))/1.18 var(--gummy); text-align: center; text-wrap: balance; }
+[data-awake='no'] .front__sign, .front__room[data-woken] .front__sign { display: grid; }
+.front__sign a { display: inline-block; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .her__sleeps { animation: breathe 3.4s ease-in-out infinite alternate; transform-origin: 50% 100%; }
+  .her__blink { animation: blink 5.6s linear infinite; }
+  .her:active .her__sits { transform: translateX(-50%) scale(1.02, .98); }
+  .front__sign { transform-origin: 50% 0; animation: hang 6s ease-in-out infinite alternate; }
+}
+@keyframes breathe { from { transform: translateX(-50%) scale(1, .985); } to { transform: translateX(-50%) scale(1.006, 1.012); } }
+@keyframes blink { 0%, 46%, 48.8%, 82%, 84.6%, 87%, 89.4%, 100% { opacity: 0; } 46.1%, 48.7%, 82.1%, 84.5%, 87.1%, 89.3% { opacity: 1; } }
+@keyframes hang { from { transform: rotate(-.7deg); } to { transform: rotate(.7deg); } }
+
+/* ---------------------------------------------------------------- six holes */
+.chooser { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(3, 1fr); padding: 0 calc(var(--u) * .7); margin-top: calc(var(--u) * -1.5); }
+.hole { position: relative; display: block; cursor: pointer; }
+.hole input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; z-index: 2; }
+.hole__art { position: relative; display: block; aspect-ratio: 12.4 / 9.6; background: var(--hole-dark) 0 0 / 100% 100%; }
+.hole__art::before { content: ''; position: absolute; inset: 0; background: var(--hole-lit) 0 0 / 100% 100%; opacity: 0; transition: opacity .35s; }
+[data-mode='night'] { --hole-dark: url('/art/scene/hole-dark-night.avif'); --hole-lit: url('/art/scene/hole-lit-night.avif'); }
+[data-mode='day'] { --hole-dark: url('/art/scene/hole-dark-day.avif'); --hole-lit: url('/art/scene/hole-lit-day.avif'); }
+.hole__who { --k: .86; position: absolute; left: 50%; bottom: 3.2%; width: calc(84% * var(--k)); aspect-ratio: 11.2 / 7.2; transform: translateX(-50%); background: url('/art/hamsters/faces.avif') 0 0 / 500% 100%; transition: transform .25s cubic-bezier(.3, 1.5, .5, 1); transform-origin: 50% 100%; }
+[data-mode='night'] .hole__who { filter: brightness(.8) saturate(.92); }
+.hole[data-kind='syrian'] .hole__who { --k: 1; background-position-x: 0; }
+.hole[data-kind='campbell'] .hole__who { --k: .86; background-position-x: 25%; }
+.hole[data-kind='winter-white'] .hole__who { --k: .84; background-position-x: 50%; }
+.hole[data-kind='roborovski'] .hole__who { --k: .66; background-position-x: 75%; }
+.hole[data-kind='chinese'] .hole__who { --k: .84; background-position-x: 100%; }
+.hole[data-kind='nobody'] .hole__who { --k: .98; background: url('/art/scene/nest-night.avif') 0 0 / 100% 100%; }
+.hole__name { position: relative; display: block; margin-top: -7px; min-height: 21px; font: 700 1.03rem/1.1 var(--gummy); text-align: center; }
+.hole:hover .hole__who { transform: translateX(-50%) translateY(-3%); }
+.hole input:checked ~ .hole__art::before { opacity: 1; }
+[data-mode] .hole input:checked ~ .hole__art .hole__who { filter: none; transform: translateX(-50%) scale(1.07); }
+.hole input:checked ~ .hole__name { color: var(--sun); text-decoration: underline 3px var(--pink); text-underline-offset: 4px; }
+.hole input:focus-visible ~ .hole__art { outline: 3px solid var(--sun); outline-offset: -3px; border-radius: 40% 40% 24px 24px; }
+
+/* The corridor to the first room runs down on the left, so the words stay beside it. */
+.front__after { position: relative; z-index: 2; min-height: 92px; padding: 22px 16px 0 76px; }
+.front__after p, .room__text { text-wrap: balance; }
+.front__result { font-size: 1.02rem; line-height: 1.4; }
+/* What the finished page says to somebody who has not chosen yet. Whoever has, sees the right line as soon as it is there. */
+[data-wait][data-hamster] .front__result, [data-wait][data-hamster='nobody'] .front__sign span { visibility: hidden; }
+.front__result a { display: inline-block; padding: 9px 0; margin: -9px 0; font-weight: 650; }
+
+/* ---------------------------------------------------------------- a room of the shop */
+.room { margin-top: 14px; }
+.room__scene { --cap: 68px; position: relative; height: calc(var(--u) * (var(--h) + 3.2) + var(--cap)); }
+.sign { position: absolute; z-index: 2; top: calc(var(--u) * .1); width: calc(var(--u) * 14.4); font-size: inherit; line-height: 1; }
+.room--left .sign { left: calc(var(--u) * 1.8); }
+.room--right .sign { right: calc(var(--u) * 1.8); }
+.sign a, .sign > span { display: grid; align-content: center; justify-items: center; aspect-ratio: 14.4 / 9.7; padding: calc(var(--u) * 3.1) 8px calc(var(--u) * .9); background: url('/art/scene/sign-night.avif') 0 0 / 100% 100%; color: #fff0d6; text-decoration: none; }
+.sign b { font: 800 calc(var(--u) * 2.3)/1 var(--gummy); }
+.sign a span { margin-top: 1px; font: 600 max(13px, calc(var(--u) * 1.4))/1.2 var(--text); text-decoration: underline 2px var(--pink); text-underline-offset: 2px; }
+.sign a:hover b { color: var(--sun); }
+
+.thing a { --slot: calc(36 / var(--n)); position: absolute; z-index: 2; bottom: 0; left: calc(var(--u) * (19.5 + var(--px) - var(--slot) / 2)); width: calc(var(--u) * var(--slot)); height: calc(var(--cap) + var(--u) * (1.6 + var(--pb) + var(--ph))); color: inherit; text-decoration: none; }
+.thing__pic { position: absolute; left: calc(50% + var(--u) * var(--pl)); bottom: calc(var(--cap) + var(--u) * (1.6 + var(--pb))); width: calc(var(--u) * var(--pw)); max-width: none; height: auto; transition: transform .2s; transform-origin: 50% 100%; }
+.thing a:hover .thing__pic { transform: translateY(-3px); }
+.thing__words { position: absolute; inset: calc(100% - var(--cap) + 1px) 0 auto; text-align: center; font-size: .98rem; line-height: 1.22; }
+.thing__words b { display: block; font: 750 min(1.08rem, 4.4cqw)/1.12 var(--gummy); white-space: nowrap; }
+.thing__words .fit { display: inline-block; margin-left: 5px; line-height: 1.15; text-wrap: balance; }
+.thing__words .fit:not(.fit--right) { display: block; margin: 1px 0 0; }
+.thing__words .icon { display: inline-block; vertical-align: -2px; margin-right: 4px; }
+.thing__words .fit--right .icon { margin: 0; vertical-align: -1px; }
+.thing--wide { display: none; }
+.room__text { position: absolute; inset: calc(100% - var(--cap) + 2px) 16px auto; font-size: 1.04rem; line-height: 1.4; }
+.room__text a { font-weight: 650; }
+
+/* Corridors run along the edge of the phone, out of one room and into the next.
+   The picture is a third longer than the way itself: a sixth at each end, where it fades out. */
+.room__way { --from: calc(var(--u) * -8.4 - var(--cap)); --long: calc(var(--u) * 15.4 + var(--cap)); position: absolute; z-index: 1; top: calc(var(--from) - var(--long) / 6); width: calc(var(--u) * 7); height: calc(var(--long) * 4 / 3); background: var(--corridor) 0 0 / 100% 100%; pointer-events: none; }
+.room--left .room__way { right: 0; }
+.room--right .room__way { left: 0; transform: scaleX(-1); }
+.room--home .room__way { --from: -100px; --long: calc(100px + var(--u) * 7); }
+
+.fit { display: inline-flex; align-items: center; gap: 4px; font-weight: 600; font-size: .92rem; }
+.fit .icon { flex: none; }
+.fit--right { color: var(--leaf); }
+.fit--careful, .fit--wrong { color: var(--warn); }
+
+/* ---------------------------------------------------------------- the wheel with somebody in it */
+.runner { display: block; aspect-ratio: var(--ratio); }
+.runner > * { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
+.runner__back, .runner__marks, .runner__front, .runner__her { display: none; }
+[data-awake='yes'] .runner__still, .runner--always .runner__still { display: none; }
+[data-awake='yes'] .runner > :not(.runner__still), .runner--always > :not(.runner__still) { display: block; }
+.runner .runner__marks { transform-origin: 50% var(--axis); }
+.runner .runner__her { inset: auto auto var(--track) 50%; width: var(--run-w); height: auto; aspect-ratio: var(--run-r); overflow: hidden; transform: translateX(-50%) rotate(-5deg); transform-origin: 60% 100%; }
+/* Eight drawings next to each other. The strip jumps from one to the next. */
+.runner__her i { position: absolute; inset: 0 auto 0 0; width: 800%; background: var(--run) 0 0 / 100% 100%; }
+@media (prefers-reduced-motion: no-preference) {
+  .runner__marks { animation: turn 1.5s linear infinite; }
+  .runner__her i { animation: run .52s steps(8) infinite; }
+}
+@keyframes turn { to { transform: rotate(-360deg); } }
+@keyframes run { to { transform: translateX(-100%); } }
+
+.between { display: none; }
+
+/* The bars of a phone's browser take a good part of the height. Then the question gets one line, and her room and the holes
+   shrink until all six faces are on the first screen. 298 px is everything that keeps its size, 48.4 units is what shrinks. */
+@media (max-width: 699px) and (min-aspect-ratio: 100/215) {
+  .front__text { padding-top: 9px; min-height: 0; }
+  .front__text h1 { font-size: 9cqw; white-space: nowrap; }
+  .front__text p { margin-top: 5px; max-width: none; text-wrap: balance; }
+  .front__room, .front .chooser { --u: clamp(6.9px, (100svh - 298px) / 48.4, 100cqw / 39); }
+  .front__room { width: calc(var(--u) * 39); margin: calc(var(--u) * -1.2) auto 0; }
+  .front__sign { left: auto; right: calc(var(--u) * 1.8); width: max(196px, calc(var(--u) * 24.8)); }
+  [data-hamster='nobody'] .front__sign { aspect-ratio: 24.8 / 13; }
+  .front .hole__art { width: calc(var(--u) * 12.5); margin-inline: auto; }
+  .front__way { display: none; }
+}
+
+/* ---------------------------------------------------------------- tablet: rooms next to each other */
+@media (min-width: 700px) and (max-width: 1239px) {
+  .burrow { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 14px; max-width: 1120px; margin-inline: auto; padding-inline: 16px; }
+  .front { grid-column: 1 / -1; display: grid; grid-template: 'text room' auto 'holes room' auto 'after room' 1fr / 1fr 1fr; gap: 0 14px; }
+  .front__text, .front__room, .chooser { --u: calc((50cqw - 7px) / 39); }
+  .front__text { grid-area: text; padding: 30px 0 0; }
+  .front__text h1 { font-size: clamp(2.8rem, 6.4cqw, 4.2rem); }
+  .front__text p { font-size: 1.12rem; }
+  .front__way { right: calc(-100% - 14px); height: calc(var(--u) * 15); }
+  .front__room { grid-area: room; margin-top: calc(var(--u) * 7); }
+  .chooser { grid-area: holes; margin-top: 18px; padding: 0; }
+  .front__after { grid-area: after; min-height: 0; padding: 12px 0 0; }
+  .room__way { display: none; }
+}
+/* Eight rooms in rows of three. The last two stand in the middle. */
+@media (min-width: 980px) and (max-width: 1239px) {
+  .burrow { grid-template-columns: repeat(6, 1fr); }
+  .room { grid-column: span 2; }
+  .room--care { grid-column: 2 / span 2; }
+  .room__scene { --cap: 82px; }
+}
+
+/* ---------------------------------------------------------------- laptop: the whole burrow at once */
+@media (min-width: 1240px) {
+  .burrow { --u: min(100cqw / 144, 12px); position: relative; width: calc(var(--u) * 144); height: calc(var(--u) * 77); margin-inline: auto; }
+  .front, .room { container-type: normal; }
+  .front__text, .front__room, .chooser, .room__scene { --u: inherit; }
+  .front { position: static; }
+  .front__way, .room__way { display: none; }
+  .between { position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; max-width: none; pointer-events: none; }
+  [data-mode='night'] .between.way-night, [data-mode='day'] .between.way-day { display: block; }
+  .front__text { position: absolute; z-index: 2; left: calc(var(--u) * 5.4); top: calc(var(--u) * 2.4); width: calc(var(--u) * 38); min-height: 0; padding: 0; }
+  .front__text h1 { font-size: calc(var(--u) * 7); }
+  .front__text p { margin-top: calc(var(--u) * 1.2); max-width: 19em; font-size: calc(var(--u) * 1.9); text-wrap: balance; }
+  .front__room { position: absolute; left: calc(var(--u) * 1); top: calc(var(--u) * 21.4); width: calc(var(--u) * 50); height: calc(var(--u) * 36.7); margin: 0; }
+  .her { width: calc(var(--u) * 27); bottom: calc(var(--u) * 3.7); }
+  .her__nest { width: calc(var(--u) * 30); }
+  .front__sign { left: calc(var(--u) * 17); top: calc(var(--u) * 1.4); width: calc(var(--u) * 26); }
+  .chooser { position: absolute; z-index: 2; left: calc(var(--u) * 2.4); top: calc(var(--u) * 58.4); width: calc(var(--u) * 48); grid-template-columns: repeat(6, minmax(0, 1fr)); padding: 0; margin: 0; }
+  .hole__name { margin-inline: -8px; font-size: max(14px, calc(var(--u) * 1.5)); }
+  .hole[data-kind='winter-white'] .hole__name { margin-inline: 0; }
+  .front__after { position: absolute; z-index: 2; min-height: 0; left: calc(var(--u) * 4); top: calc(var(--u) * 68.6); width: calc(var(--u) * 45); padding: 0; }
+  .front__result { font-size: max(15px, calc(var(--u) * 1.65)); text-align: center; }
+
+  .room { position: absolute; left: calc(var(--u) * (var(--X) - var(--W) / 2 - 1.5)); top: calc(var(--u) * (var(--Y) - var(--H) - 1.6)); width: calc(var(--u) * (var(--W) + 3)); height: calc(var(--u) * (var(--H) + 3.2)); margin: 0; }
+  .room__scene { --cap: 0px; height: 100%; }
+  .room .sign { left: calc(var(--u) * 1.6); right: auto; top: calc(var(--u) * -.4); width: calc(var(--u) * 11.6); }
+  .room .sign a { padding: calc(var(--u) * 2.6) 6px calc(var(--u) * .7); }
+  .room .sign b { font-size: calc(var(--u) * 1.95); }
+  .room .sign span { font-size: max(12px, calc(var(--u) * 1.25)); }
+  .thing--wide { display: block; }
+  .thing--phone { display: none; }
+  .thing a { --slot: calc(var(--W) / var(--N)); left: calc(var(--u) * ((var(--W) + 3) / 2 + var(--wx) - var(--slot) / 2)); height: calc(var(--u) * (1.6 + var(--wb) + var(--wh))); }
+  .thing__pic { left: calc(50% + var(--u) * var(--wl)); bottom: calc(var(--u) * (1.6 + var(--wb))); width: calc(var(--u) * var(--ww)); }
+  .thing__words { inset: calc(100% - var(--u) * .9) -20px auto; font-size: max(13.5px, calc(var(--u) * 1.45)); line-height: 1.15; }
+  .thing__words b { font-size: max(13.5px, calc(var(--u) * 1.54)); }
+  .thing__words .fit { font-size: inherit; }
+  .room__text { z-index: 2; inset: calc(100% - var(--u) * .9) 0 auto; text-align: center; font-size: max(13.5px, calc(var(--u) * 1.45)); line-height: 1.25; }
+}
+
+/* A flat window, as on most small laptops: the six holes move up between the question and her room, so that you can answer without scrolling. */
+@media (min-width: 1240px) and (min-aspect-ratio: 15/8) {
+  .front__text { top: calc(var(--u) * 1.6); }
+  .front__text h1 { max-width: none; font-size: calc(var(--u) * 3.9); white-space: nowrap; }
+  .front__text p { position: absolute; top: calc(var(--u) * 15.3); margin: 0; font-size: max(15px, calc(var(--u) * 1.6)); }
+  .chooser { left: calc(var(--u) * 1.2); top: calc(var(--u) * 6.6); width: calc(var(--u) * 45); }
+  .front__after { top: calc(var(--u) * 59.6); }
+  /* The long root on the left ends behind the first hole, so that it does not run through the name. */
+  .between { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 0 34%, 4.6% 34%, 4.6% 12.5%, 0 12.5%); }
+}
+
+/* A phone on its side: the question in one line, so that the first three faces are on the screen. */
+@media (min-width: 700px) and (max-height: 480px) {
+  .front__text { min-height: 0; padding-top: 14px; }
+  .front__text h1 { font-size: 2.15rem; white-space: nowrap; }
+  .front__room { margin-top: 10px; }
+  .front__way { display: none; }
+}

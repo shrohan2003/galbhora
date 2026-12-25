@@ -1,0 +1,102 @@
+/* The home builder. One centimetre (--c) is the width of the bench divided by its length in cm. */
+.builder { display: grid; grid-template-columns: minmax(0, 1fr); }
+.builder__title { padding: 10px 16px 4px; font-size: clamp(1.8rem, 1.4rem + 2vw, 2.9rem); }
+/* The drawing stays while you choose. Only the ceiling of the room moves out of the screen. */
+.builder__view { --wide: min(100vw, 620px); position: sticky; top: calc(var(--wide) * -.17); z-index: 4; background: var(--earth) var(--tile) 50% 0 / 480px 480px; }
+.bench { position: relative; container-type: inline-size; overflow-x: clip; width: var(--wide); max-width: 100%; margin-inline: auto; aspect-ratio: 39 / 29.2; }
+.bench__top { --c: calc(100cqw / var(--bench)); position: absolute; inset: auto 0 calc(var(--c) * 7.4); }
+.cage { position: relative; }
+.cage::before { content: ''; position: absolute; left: -1%; right: -5%; bottom: calc(var(--c) * -3); height: calc(var(--c) * 9); background: radial-gradient(closest-side, #3a0f1cb0, #3a0f1c70 55%, #3a0f1c00); }
+.cage__home, .cage__inside, .cage__waits, .cage__bed, .cage__inside > img, .cage__wheel { position: absolute; }
+.cage__home { inset: 0; width: 100%; height: 100%; max-width: none; }
+.cage__bed--right b { right: calc(var(--c) * 5.4); }
+.cage__inside { left: 0; right: 0; top: 0; }
+.cage__inside img { max-width: none; height: auto; }
+.cage__bed { overflow: hidden; }
+.cage__bed img { position: absolute; left: 0; top: 0; transition: transform .25s ease-out; }
+.cage__bed b { position: absolute; right: calc(var(--c) * 1.4); bottom: calc(var(--c) * 1.2); padding: 1px 6px 2px; border-radius: 8px; background: #fff3dcd9; color: #3a1a1f; font: 750 max(12px, calc(var(--c) * 3))/1.2 var(--gummy); }
+.cage__inside > img, .cage__wheel { transition: transform .25s ease-out; }
+.cage__wheel .runner { position: absolute; inset: 0; width: 100%; height: 100%; }
+.runner--empty .runner__marks { animation: none; }
+.cage__hit { position: absolute; z-index: 2; transform: translateX(-50%); padding: 3px 10px 4px; border-radius: 10px; background: #a31f38; color: #fff; font: 750 max(13px, calc(var(--c) * 3))/1.2 var(--gummy); white-space: nowrap; }
+/* She waits in front of her home, all four feet on the sand. In cm: how far from the left her tail is, and how high she stands. */
+.cage__waits { --tail: 108; --feet: -.8; right: calc(100% - var(--c) * var(--tail)); bottom: calc(var(--c) * (var(--feet) + var(--low))); max-width: none; height: auto; transform: scaleX(-1); }
+.cage__asleep { z-index: 1; }
+@media (prefers-reduced-motion: no-preference) { .cage__asleep, .cage__waits { animation: come .5s ease-out; } }
+@keyframes come { from { opacity: 0; } }
+.builder__state .button { flex: none; white-space: nowrap; }
+.builder__state { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 4px 16px 6px; }
+.builder__state p { display: flex; flex-wrap: wrap; align-items: center; gap: 0 6px; line-height: 1.25; }
+.builder__state .icon { color: var(--warn); }
+.builder__state p:has(b:not(.num)) .icon { color: var(--leaf); }
+.builder__said:empty { display: none; }
+.builder__said { padding: 0 16px 8px; }
+
+.builder__parts { display: grid; gap: 20px; padding: 14px 16px 0; }
+.pickers legend { font: 750 1.3rem/1.2 var(--gummy); margin-bottom: 6px; }
+.pickers__none { position: absolute; z-index: 1; right: 0; bottom: calc(100% - 2px); cursor: pointer; }
+.pickers__none input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.pickers__none span { display: flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 600; }
+.pickers__none span::before { content: ''; width: 22px; height: 22px; border-radius: 50%; border: 2.5px solid currentColor; }
+.pickers__none input:checked + span::before { border-color: var(--sun); background: radial-gradient(circle, var(--sun) 0 5px, #0000 6px); }
+.pickers__none input:focus-visible + span { outline: 3px solid var(--ink); outline-offset: 2px; border-radius: 8px; }
+.pickers__list { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.picker { position: relative; display: block; cursor: pointer; }
+.picker input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.picker__box { position: relative; display: flex; align-items: center; gap: 9px; height: 100%; min-height: 66px; padding: 7px 9px; border-radius: 17px 20px 16px 21px / 20px 16px 21px 17px; background: var(--room); color: var(--room-ink); box-shadow: inset 0 0 0 2px var(--rim); }
+.picker__pic { flex: none; display: grid; grid-template: 50px / 50px; place-items: end center; }
+.picker__pic img { max-height: 100%; }
+.picker__words { min-width: 0; line-height: 1.15; }
+.picker__words b span { white-space: nowrap; }
+.picker__words b { display: block; font: 700 1.02rem/1.08 var(--gummy); }
+.picker__words small { font-size: .94rem; color: var(--room-soft); }
+.picker__wrong { position: absolute; right: 7px; bottom: 6px; color: var(--room-warn); }
+.picker:hover .picker__box { box-shadow: inset 0 0 0 2px var(--pink-low); }
+.picker input:checked + .picker__box { box-shadow: inset 0 0 0 4px var(--sun); background: var(--room-lit), var(--room); }
+[data-mode='day'] .picker input:checked + .picker__box { box-shadow: inset 0 0 0 4px var(--pink-low); }
+.picker input:focus-visible + .picker__box { outline: 3px solid var(--ink); outline-offset: 2px; }
+.pickers .check { margin-top: 6px; }
+.pickers__hint { font-size: .98rem; line-height: 1.35; color: var(--soft); }
+.slider--depth label b { margin-right: 4px; font-size: 1.5rem; }
+.slider--depth p { font-size: 1rem; line-height: 1.35; }
+
+.builder .panel { margin: 26px 16px 0; }
+.builder__checks ul { margin: 10px 0 0; }
+.builder__checks li { display: flex; gap: 10px; padding: 8px 0; border-top: 1.5px solid var(--room-line); line-height: 1.35; }
+.builder__checks li .icon { flex: none; margin-top: 2px; }
+.check-good .icon { color: var(--room-leaf); }
+.check-nearly .icon, .check-bad .icon { color: var(--room-warn); }
+.builder__checks .button { width: 100%; margin-top: 14px; }
+.builder__list table { margin-top: 8px; }
+.builder__ways { display: grid; gap: 12px; margin-top: 16px; }
+.builder__shared { min-height: 1.5em; margin-top: 10px; overflow-wrap: anywhere; }
+
+/* On a phone the drawing stays at the top. Whatever the browser scrolls to must not end behind it. */
+@media (max-width: 759px) and (min-height: 561px) { html:has(.builder__view) { scroll-padding-top: calc(min(100vw, 620px) * .58 + 76px); } }
+/* On a very low window the drawing scrolls away, or nothing else would fit. */
+@media (max-width: 759px) and (max-height: 560px) { .builder__view { position: static; } }
+/* Tighter, so that Panch-kamra and Ghasher Basa stay on one line on most phones. */
+@media (max-width: 411px) { .picker__box { gap: 8px; padding: 7px 5px 7px 8px; } .picker__words b { font-size: .98rem; } }
+@media (min-width: 560px) and (max-width: 759px) { .pickers__list { grid-template-columns: repeat(3, 1fr); } }
+/* From here on the drawing stands on the left, never higher than the window, and the choices run past it. */
+@media (min-width: 760px) {
+  .builder { grid-template: 'title parts' auto 'view parts' 1fr 'view checks' auto 'view list' auto / minmax(0, 1.1fr) minmax(0, 1fr); gap: 0 24px; width: min(100% - 32px, 1360px); margin-inline: auto; }
+  .builder__title { grid-area: title; padding: 14px 0 0; }
+  .builder__view { --wide: min(100%, (100svh - 84px) * 1.335); grid-area: view; align-self: start; top: 8px; background: none; }
+  .builder__state { padding: 6px 4px; }
+  .builder__parts { grid-area: parts; padding: 18px 0 0; align-content: start; gap: 22px; }
+  .builder__checks { grid-area: checks; }
+  .builder__list { grid-area: list; }
+  .builder .panel { margin: 18px 0 0; }
+}
+@media (min-width: 900px) {
+  .builder { grid-template-columns: minmax(0, 1.42fr) minmax(380px, 1fr); column-gap: 34px; width: min(100% - 48px, max(1360px, var(--page))); }
+  .builder__title { padding-top: 20px; }
+  .bench { aspect-ratio: 67 / 50.2; }
+  .bench__top { --c: calc(100cqw * .93 / var(--bench)); bottom: calc(100cqw / 67 * 4.6); left: 3%; }
+  .cage__waits { --tail: 117; --feet: -2.8; }
+  .builder__state { font-size: 1.12rem; }
+  .builder__parts { padding-top: 26px; }
+}
+/* The drawing and the line below it are both on the first screen. */
+@media (min-width: 900px) and (min-height: 540px) { .builder__view { --wide: min(100%, (100svh - 216px) * 1.335); } }

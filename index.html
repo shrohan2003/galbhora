@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en" data-mode="night" data-cheeks="0" data-awake="yes">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0c1029" />
+    <meta name="darkreader-lock" />
+    <script>
+      // Everything the visitor would see change after loading is set here, before the first paint:
+      // day mode, who lives with them, how full the cheeks are, and whether the hamster is awake now.
+      ;(function (html) {
+        var saved = function (key) {
+          try {
+            return localStorage.getItem(key)
+          } catch (e) {
+            return null
+          }
+        }
+        var parsed = function (key) {
+          try {
+            return JSON.parse(saved(key))
+          } catch (e) {
+            return null
+          }
+        }
+        if (saved('galbhora-mode') === 'day') {
+          html.dataset.mode = 'day'
+          document.querySelector('meta[name="theme-color"]').content = '#6fc0e4'
+        }
+        var hamster = parsed('galbhora.hamster')
+        if (['syrian', 'campbell', 'winter-white', 'roborovski', 'chinese', 'nobody'].indexOf(hamster) >= 0) html.dataset.hamster = hamster
+        var lines = parsed('galbhora.bag')
+        var count = Array.isArray(lines) ? lines.reduce(function (sum, line) { return sum + ((line && line.quantity) || 0) }, 0) : 0
+        html.dataset.cheeks = [1, 2, 4, 7, 11].filter(function (from) { return count >= from }).length
+        // The finished pages show an empty bag, an empty list and no filter. Whoever has something in them,
+        // or follows a link to one room or to a shared home, should not see that first.
+        var state = /[?&](room|q|fits|stock|sort|v|for|g|home)=/.test(location.search)
+        html.dataset.wait = (count ? 'bag ' : '') + ((parsed('galbhora.saved') || []).length ? 'saved ' : '') + (state ? 'link' : '')
+        var now = new Date(), hour = now.getHours()
+        html.dataset.awake = hour >= 19 || hour < 6 ? 'yes' : 'no'
+        // The moon and the sun rise at 6 and set at 6.
+        var way = ((hour + now.getMinutes() / 60 + 6) % 12) / 12
+        html.style.setProperty('--way', way.toFixed(3))
+        html.style.setProperty('--height', Math.sin(Math.PI * way).toFixed(3))
+      })(document.documentElement)
+    </script>
+    <link rel="icon" href="/favicon.png" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preload" href="/fonts/sour-gummy.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/atkinson.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/atma-small.woff2" as="font" type="font/woff2" crossorigin />
+    <!--head-->
+  </head>
+  <body>
+    <div id="root"><!--app--></div>
+    <script>
+      // The finished pages show one of the five. If another one lives with this visitor, her hole is lit
+      // and her pictures are swapped before anything is seen.
+      ;(function (hamster) {
+        if (!hamster) return
+        var hole = document.querySelector('.chooser input[value="' + hamster + '"]')
+        if (hole) hole.checked = true
+        document.querySelectorAll('img[data-her]').forEach(function (img) {
+          var shown = img.dataset.her
+          if (shown === hamster || hamster === 'nobody') return
+          if (img.srcset) img.srcset = img.srcset.split(shown).join(hamster)
+          img.src = img.src.split(shown).join(hamster)
+        })
+      })(document.documentElement.dataset.hamster)
+    </script>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,142 @@
+/* ---------------------------------------------------------------- sky */
+/* How full her cheeks are. The name of the shop gets wider with them. */
+:root { --fat: 0; --grow: 1; }
+[data-cheeks='1'] { --fat: 1; }
+[data-cheeks='2'] { --fat: 2; }
+[data-cheeks='3'] { --fat: 3; }
+[data-cheeks='4'] { --fat: 4; }
+[data-cheeks='5'] { --fat: 5; }
+@media (max-width: 389px) { :root { --grow: .4; } }
+@media (max-width: 349px) { :root { --grow: 0; } }
+
+/* Between --left and --right the sky is free. The moon, the sun and the stars stay there, so nothing shines through a word. */
+.sky { --tall: 96px; --side: 16px; --left: calc(var(--side) + 134px + var(--fat) * var(--grow) * 13.5px); --right: 106px; position: relative; z-index: 5; height: calc(var(--tall) + env(safe-area-inset-top)); color: var(--sky-ink); view-transition-name: sky; }
+.sky__air { position: absolute; inset: 0; overflow: hidden; background: var(--sky); }
+.sky__stars { --free: linear-gradient(90deg, #0000 var(--left), #000 calc(var(--left) + 12px) calc(100% - var(--right) - 12px), #0000 calc(100% - var(--right))), linear-gradient(#000 8px, #0000 11px); position: absolute; inset: 0; transition: opacity .8s; -webkit-mask: var(--free); mask: var(--free); }
+/* The stars are holes in a mask, not a picture: a browser would wait for a picture as wide as the page. */
+.sky__stars::before { --stars: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='110'%3E%3Cpath d='M22 18l1.3 3.7 3.7 1.3-3.7 1.3L22 28l-1.3-3.7L17 23l3.7-1.3zM142 40l1 2.9 2.9 1-2.9 1-1 2.9-1-2.9-2.9-1 2.9-1zM262 14l1.2 3.3 3.3 1.2-3.3 1.2L262 23l-1.2-3.3-3.3-1.2 3.3-1.2zM330 52l.9 2.5 2.5.9-2.5.9-.9 2.5-.9-2.5-2.5-.9 2.5-.9z'/%3E%3Cg opacity='.75'%3E%3Ccircle cx='58' cy='46' r='1.2'/%3E%3Ccircle cx='84' cy='14' r='1'/%3E%3Ccircle cx='108' cy='58' r='.9'/%3E%3Ccircle cx='176' cy='16' r='1.1'/%3E%3Ccircle cx='206' cy='50' r='1'/%3E%3Ccircle cx='232' cy='34' r='1.2'/%3E%3Ccircle cx='292' cy='40' r='.9'/%3E%3Ccircle cx='312' cy='20' r='1.1'/%3E%3Ccircle cx='348' cy='30' r='.9'/%3E%3Ccircle cx='34' cy='5' r='1'/%3E%3Ccircle cx='120' cy='4' r='1.1'/%3E%3Ccircle cx='206' cy='6' r='.9'/%3E%3Ccircle cx='341' cy='5' r='1'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 360px 110px; content: ''; position: absolute; inset: 0; background: #fdf0cf; -webkit-mask: var(--stars); mask: var(--stars); }
+[data-mode='day'] .sky__stars { opacity: 0; }
+.sky__cloud { position: absolute; width: 104px; opacity: 0; transition: opacity .8s; }
+.sky__cloud--1 { left: 33%; top: 34px; }
+.sky__cloud--2 { right: -26px; top: 46px; width: 84px; }
+[data-mode='day'] .sky__cloud { opacity: .95; }
+/* The moon and the sun hang on one wheel below the horizon. Switching the mode turns it by half. */
+.sky__orbit { --r: calc(34px + var(--height, .8) * 28px); position: absolute; left: calc(var(--left) + 28px + var(--way, .5) * max(0px, 100% - var(--left) - var(--right) - 56px)); top: var(--tall); margin-top: env(safe-area-inset-top); transition: transform 1.2s cubic-bezier(.45, .05, .3, 1); }
+.sky__orbit img { position: absolute; width: 58px; max-width: none; left: -29px; top: -29px; }
+.sky__moon { transform: translateY(calc(var(--r) * -1)); }
+.sky__sun { transform: translateY(var(--r)) rotate(180deg); }
+[data-mode='day'] .sky__orbit { transform: rotate(-180deg); }
+.sky__grass { position: absolute; z-index: 2; inset: auto 0 -20px; height: 57px; background: var(--grass) 50% 0 / 760px 57px repeat-x; pointer-events: none; }
+.sky__row { position: relative; z-index: 3; display: flex; align-items: center; gap: 6px; padding: calc(8px + env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) 0 max(var(--side), env(safe-area-inset-left)); }
+::view-transition-old(sky) { display: none; }
+::view-transition-new(sky), ::view-transition-group(sky) { animation: none; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .7s; }
+
+.logo { display: block; margin-right: auto; text-decoration: none; line-height: 1; }
+.logo__name { display: block; font: 850 1.86rem/1 var(--gummy); letter-spacing: -.01em; font-stretch: calc(100% + var(--fat) * var(--grow) * 5%); }
+.logo__what { display: block; margin-top: 1px; font-size: .82rem; font-weight: 600; }
+.logo__what i { display: none; font-style: normal; }
+.mode { min-width: 44px; height: 44px; padding: 0 11px; border-radius: 16px 18px 15px 19px; font: 700 1rem/1 var(--gummy); }
+.mode span { display: flex; align-items: center; gap: 6px; }
+[data-mode='day'] .mode__day, [data-mode='night'] .mode__night { display: none; }
+.mode:hover { background: #ffffff24; }
+.sky__nav, .sky__saved { display: none; }
+
+/* Her outline stands in the grass. Press it to choose somebody else. */
+.sky__hamster { position: absolute; z-index: 3; right: 92px; bottom: 7px; width: 62px; height: 46px; display: none; }
+[data-hamster]:not([data-hamster='nobody']) .sky__hamster { display: block; }
+.sky__hamster i { position: absolute; left: 4px; bottom: 6px; width: 54px; height: 25.4px; background: #0b1a1c; -webkit-mask: var(--side-pic) center / 100% 100% no-repeat; mask: var(--side-pic) center / 100% 100% no-repeat; }
+.sky__hamster span { display: none; }
+[data-mode='day'] .sky__hamster i { background: #2c3f26; }
+[data-hamster='syrian'] { --side-pic: url('/art/hamsters/syrian-side-300.avif'); --cheeks-pic: url('/art/hamsters/syrian-cheeks.avif'); }
+[data-hamster='campbell'] { --side-pic: url('/art/hamsters/campbell-side-300.avif'); --cheeks-pic: url('/art/hamsters/campbell-cheeks.avif'); }
+[data-hamster='winter-white'] { --side-pic: url('/art/hamsters/winter-white-side-300.avif'); --cheeks-pic: url('/art/hamsters/winter-white-cheeks.avif'); }
+[data-hamster='roborovski'] { --side-pic: url('/art/hamsters/roborovski-side-300.avif'); --cheeks-pic: url('/art/hamsters/roborovski-cheeks.avif'); }
+[data-hamster='chinese'] { --side-pic: url('/art/hamsters/chinese-side-300.avif'); --cheeks-pic: url('/art/hamsters/chinese-cheeks.avif'); }
+
+/* ---------------------------------------------------------------- the bag is a face */
+.bagface { --w: 92px; position: relative; display: block; width: var(--w); height: calc(var(--w) * .644); }
+.bagface__art { position: absolute; inset: 0; background: var(--cheeks-pic, url('/art/hamsters/syrian-cheeks.avif')) 0 100% / 600% auto no-repeat; transform-origin: 50% 90%; transition: transform .2s; }
+[data-cheeks='1'] .bagface__art { background-position-x: 20%; }
+[data-cheeks='2'] .bagface__art { background-position-x: 40%; }
+[data-cheeks='3'] .bagface__art { background-position-x: 60%; }
+[data-cheeks='4'] .bagface__art { background-position-x: 80%; }
+[data-cheeks='5'] .bagface__art { background-position-x: 100%; }
+.bagface:hover .bagface__art { transform: translateY(-2px); }
+.bagface__art--puff { animation: puff .55s cubic-bezier(.3, 1.6, .5, 1); }
+@keyframes puff { 0% { transform: scale(.94, 1.04); } 35% { transform: scale(1.16, 1.05); } 70% { transform: scale(.98, 1.01); } 100% { transform: none; } }
+.bagface__count { position: absolute; right: 2px; top: -5px; min-width: 24px; height: 24px; padding: 0 6px; border-radius: 12px; background: var(--pink); color: var(--pink-ink); font: 750 .92rem/24px var(--text); text-align: center; }
+/* Everything on the page passes behind it, pink buttons too. */
+.bar .bagface__count { box-shadow: 0 0 0 3px #1a0e15; }
+.bagface__word { position: absolute; left: 0; right: 0; top: calc(100% + 2px); font: 650 .84rem/1 var(--gummy); text-align: center; }
+.bagface--sky { display: none; }
+
+/* ---------------------------------------------------------------- bar for the thumb */
+.bar { position: fixed; z-index: 10; inset: auto 0 0; display: grid; grid-template-columns: 1fr 1fr 104px 1fr 1fr; align-items: end; height: calc(62px + env(safe-area-inset-bottom)); padding: 0 max(4px, env(safe-area-inset-right)) env(safe-area-inset-bottom) max(4px, env(safe-area-inset-left)); background: #1a0e15; color: #f3e2cf; }
+.bar::before { content: ''; position: absolute; inset: -10px 0 auto; height: 15px; background: url('/art/scene/plank-night.avif') 50% 0 / max(100%, 620px) 100% no-repeat; }
+.bar > a:not(.bagface) { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; height: 57px; border-radius: 14px; font: 650 .84rem/1 var(--gummy); text-decoration: none; }
+.bar > a.active { color: var(--sun); }
+.bar .bagface { --w: 96px; margin: 0 auto; bottom: 25px; }
+@media (min-width: 1024px) { .bar { display: none; } }
+@media (max-width: 1023px) { :root { --bar: calc(62px + env(safe-area-inset-bottom)); } }
+/* A phone on its side: less sky and a flat bar. */
+@media (max-width: 1023px) and (max-height: 480px) {
+  :root { --bar: calc(46px + env(safe-area-inset-bottom)); }
+  .sky { --tall: 62px; }
+  .sky__row { padding-top: 3px; }
+  .sky__orbit { --r: calc(20px + var(--height, .8) * 16px); }
+  .sky__grass { inset: auto 0 -14px; height: 40px; background-size: 533px 40px; }
+  .sky__hamster { bottom: -1px; }
+  .logo__what { display: none; }
+  .bar { height: var(--bar); }
+  .bar > a:not(.bagface) { flex-direction: row; gap: 8px; height: 46px; }
+  .bar .bagface { --w: 80px; bottom: 4px; }
+  .bar .bagface__word { display: none; }
+}
+
+/* ---------------------------------------------------------------- foot */
+.footer { margin-top: auto; padding: 0 env(safe-area-inset-right) 0 env(safe-area-inset-left); background: #1a0e15; color: #f0dcc8; }
+.footer__in { display: grid; gap: 6px 32px; padding: 22px 0 26px; }
+/* The bar covers the end of the page, so the footer goes on below it. */
+@media (max-width: 1023px) { .footer { padding-bottom: calc(var(--bar) + 12px); } }
+.footer nav { display: flex; flex-wrap: wrap; gap: 0 22px; }
+.footer nav a, .footer__line a { display: inline-flex; align-items: center; min-height: 44px; }
+.footer nav a { font: 650 1.06rem/1.1 var(--gummy); text-decoration: none; }
+.footer nav a:hover { text-decoration: underline 2px var(--pink); }
+.footer__name { font-family: 'Atma Small', var(--bangla); font-size: 2.1rem; line-height: 1.2; color: var(--sun); }
+.footer__line { font-size: .92rem; text-wrap: balance; }
+
+@media (min-width: 1024px) {
+  .sky { --tall: 92px; --side: max(32px, (100vw - 1560px) / 2); --left: calc(var(--side) + 572px); --right: calc(var(--side) + 336px); }
+  .sky__row { gap: 4px; padding-top: calc(8px + env(safe-area-inset-top)); padding-right: calc(var(--side) + 186px); }
+  /* The name has room to grow, so the links beside it stay where they are. */
+  .logo { flex: none; width: 220px; margin-right: 8px; }
+  .logo__name { font-size: 2.1rem; }
+  .sky__nav { display: flex; margin-right: auto; }
+  .sky__nav a, .sky__saved { display: inline-flex; align-items: center; min-height: 44px; padding: 0 9px; border-radius: 14px; font: 700 1.1rem/1 var(--gummy); white-space: nowrap; text-decoration: none; }
+  .sky__saved { padding: 0 13px; }
+  .sky__nav a:hover, .sky__saved:hover { background: #ffffff24; }
+  .sky__nav a.active { text-decoration: underline 3px var(--pink); text-underline-offset: 7px; }
+  .sky__orbit img { width: 64px; left: -32px; top: -32px; }
+  .sky__cloud--1 { left: 48%; }
+  .sky__cloud--2 { right: 26%; top: 30px; width: 110px; }
+  .sky__grass { height: 65px; inset: auto 0 -23px; background-size: 864px 65px; }
+  .logo__what i { display: inline; }
+  .bagface--sky { --w: 124px; display: block; position: absolute; z-index: 1; right: calc(var(--side) + 8px); bottom: 12px; }
+  .bagface--sky .bagface__word { left: auto; right: calc(100% + 6px); top: 22px; font-size: 1.1rem; font-weight: 700; }
+  .bagface--sky .bagface__count { right: -4px; top: 6px; }
+  .sky__hamster { right: calc(var(--side) + 200px); bottom: 6px; width: 70px; }
+}
+@media (min-width: 1200px) {
+  .sky { --left: calc(var(--side) + 604px); }
+  .sky__nav a { padding: 0 13px; }
+}
+
+/* ---------------------------------------------------------------- dialog */
+.dialog { width: min(100% - 24px, 520px); max-height: min(92dvh, 900px); border: 0; padding: 0; background: transparent; color: var(--ink); overflow: visible; }
+.dialog::backdrop { background: #10070ecc; }
+.dialog__body { position: relative; max-height: min(92dvh, 900px); overflow: auto; padding: 26px 18px 24px; border-radius: 34px 40px 32px 42px / 38px 32px 42px 34px; background: var(--earth) var(--tile) 0 0 / 480px 480px; box-shadow: 0 0 0 5px var(--rim), 0 20px 60px #0009; }
+.dialog__close { position: absolute; z-index: 2; right: 14px; top: 14px; min-height: 44px; padding: 0 12px; font-weight: 700; text-decoration: underline 2px var(--pink); text-underline-offset: 4px; }
+.dialog h2 { padding-right: 76px; }
+.dialog__lead { margin: 6px 0 14px; color: var(--soft); }
+.dialog .button { width: 100%; margin-top: 18px; }

@@ -1,0 +1,32 @@
+{
+  "unit": "One unit is 10 px at the design width: 390 px for phone, 1440 px for wide. x and w are measured from the middle of a room, y from its floor up.",
+  "phone": {
+    "front": {"w": 36.4, "h": 28.5, "floor": 4.4, "lamp": [-11.6, 25.4], "lampSize": 5.4, "kind": "physalis", "reach": 16, "seed": 5, "items": []},
+    "home": {"w": 36, "h": 25, "floor": 2.8, "lamp": [-11, 23.6], "lampSize": 5.2, "kind": "lantern", "reach": 14, "seed": 14, "title": "right", "scale": 0.285, "items": [["uthan", 0]]},
+    "run": {"w": 36, "h": 24, "floor": 2.8, "lamp": [-1.4, 23], "lampSize": 4.4, "kind": "physalis", "reach": 13, "seed": 12, "title": "left", "scale": 0.5, "items": [["chakka-20", -10.6], ["chakka-30", 6.6]]},
+    "sleep": {"w": 36, "h": 18, "floor": 2.8, "lamp": [-8.6, 17], "lampSize": 4.4, "kind": "physalis", "reach": 12, "seed": 21, "title": "right", "scale": 0.43, "items": [["panch-kamra", -9.4], ["matir-ghor", 1.9], ["ghasher-basa", 12.9]]},
+    "dig": {"w": 36, "h": 22.5, "floor": 2.8, "lamp": [12.6, 19.2], "lampSize": 4.4, "kind": "lantern", "reach": 13, "seed": 33, "title": "left", "scale": 0.335, "items": [["kagoj-30", -11], ["shon", 0.6], ["bali-snan", 11.6]]},
+    "eat": {"w": 36, "h": 21.5, "floor": 2.8, "lamp": [-10.4, 20.4], "lampSize": 4.4, "kind": "physalis", "reach": 13, "seed": 41, "title": "right", "scale": 0.46, "items": [["boro-bhoj", -10.6], ["chhoto-bhoj", 1.4], ["fota", 11.8]]},
+    "chew": {"w": 36, "h": 16.5, "floor": 2.8, "lamp": [0.6, 15.6], "lampSize": 4.2, "kind": "physalis", "reach": 12, "seed": 52, "title": "left", "scale": 0.57, "items": [["apel-dal", -10.8], ["gola", 0], ["bakol", 10]]},
+    "care": {"w": 36, "h": 18.5, "floor": 2.8, "lamp": [-0.6, 17.6], "lampSize": 4.6, "kind": "lantern", "reach": 13, "seed": 63, "title": "right", "scale": 0.375, "items": [["palki", -11], ["nikti", 0.8], ["jharu", 11.2]]},
+    "build": {"w": 36, "h": 17, "floor": 2.8, "lamp": [9.4, 16.2], "lampSize": 4.2, "kind": "lantern", "reach": 12, "seed": 77, "title": "left", "scale": 0.3, "items": []},
+    "bench": {"w": 36.4, "h": 26, "floor": 5.4, "lamp": [12.2, 24.8], "lampSize": 4.6, "kind": "physalis", "reach": 18, "seed": 27, "items": []},
+    "stage": {"w": 36.4, "h": 33, "floor": 5.4, "lamp": [12.4, 30.6], "lampSize": 5.0, "kind": "physalis", "reach": 18, "seed": 27, "items": []},
+    "row": {"w": 36.4, "h": 31, "floor": 3.2, "lamp": [-11.8, 30.4], "lampSize": 4.8, "kind": "physalis", "reach": 21, "seed": 8, "items": []},
+    "nowhere": {"w": 36, "h": 22, "floor": 3.4, "lamp": [-9.6, 21], "lampSize": 5.0, "kind": "lantern", "reach": 13, "seed": 58, "items": []}
+  },
+  "wide": {
+    "size": [144, 77],
+    "front": {"at": [26, 56.5], "w": 47, "h": 33.5, "floor": 4.8, "lamp": [-14.6, 29.6], "lampSize": 6.2, "kind": "physalis", "reach": 18, "seed": 5, "items": []},
+    "home": {"at": [77.5, 25.5], "w": 45, "h": 22.5, "floor": 2.6, "lamp": [3.4, 21.6], "lampSize": 5, "kind": "lantern", "reach": 15, "seed": 14, "title": "left", "scale": 0.176, "items": [["dalan", -10.6], ["uthan", 10.6]]},
+    "run": {"at": [121.5, 25], "w": 35.5, "h": 22, "floor": 2.6, "lamp": [-0.6, 21], "lampSize": 4.2, "kind": "physalis", "reach": 13, "seed": 12, "title": "left", "scale": 0.36, "items": [["chakka-20", -12.2], ["nirob-30", -1.4], ["chakka-30", 11]]},
+    "sleep": {"at": [69, 49.5], "w": 31.5, "h": 16, "floor": 2.4, "lamp": [6, 15.2], "lampSize": 3.8, "kind": "physalis", "reach": 11, "seed": 21, "title": "left", "scale": 0.31, "items": [["panch-kamra", -9.2], ["matir-ghor", 1.1], ["ghasher-basa", 10.9]]},
+    "dig": {"at": [102, 49.5], "w": 28.5, "h": 18, "floor": 2.4, "lamp": [9.6, 15.8], "lampSize": 4, "kind": "lantern", "reach": 12, "seed": 33, "title": "left", "scale": 0.225, "items": [["shon", -8.8], ["kagoj-60", 0], ["khoni", 9.2]]},
+    "eat": {"at": [129.5, 49.5], "w": 22, "h": 17.5, "floor": 2.4, "lamp": [6, 16.4], "lampSize": 3.8, "kind": "physalis", "reach": 11, "seed": 41, "title": "left", "scale": 0.36, "items": [["boro-bhoj", -5.7], ["fota", 1.5], ["bati", 7.7]]},
+    "chew": {"at": [67.5, 71], "w": 28, "h": 13.5, "floor": 2.4, "lamp": [-1.4, 12.8], "lampSize": 3.6, "kind": "physalis", "reach": 10, "seed": 52, "title": "left", "scale": 0.4, "items": [["apel-dal", -8.6], ["dhundul", 0], ["bakol", 8.6]]},
+    "care": {"at": [98.5, 71], "w": 28, "h": 14.5, "floor": 2.4, "lamp": [-0.4, 13.7], "lampSize": 3.6, "kind": "lantern", "reach": 11, "seed": 63, "title": "left", "scale": 0.285, "items": [["palki", -8.4], ["nikti", 0.9], ["jharu", 8.8]]},
+    "build": {"at": [128, 71], "w": 25, "h": 14, "floor": 2.4, "lamp": [6.6, 13.2], "lampSize": 3.4, "kind": "lantern", "reach": 10, "seed": 77, "title": "left", "scale": 0.2, "items": []},
+    "stage": {"w": 64, "h": 47, "floor": 7.0, "lamp": [23.5, 44.4], "lampSize": 7.2, "kind": "physalis", "reach": 28, "seed": 27, "items": []},
+    "row": {"w": 109, "h": 23, "floor": 3.2, "lamp": [-3.4, 22.6], "lampSize": 5.4, "kind": "physalis", "reach": 36, "seed": 6, "items": []}
+  }
+}

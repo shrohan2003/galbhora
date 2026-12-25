@@ -1,0 +1,128 @@
+/*
+ * The 7 of Sour Gummy looks like a 1, and its quotation marks look the wrong way round.
+ * So figures, commas and quotation marks come from Atkinson, which is made to be read without a doubt.
+ */
+@font-face { font-family: 'Sour Gummy'; src: url('/fonts/sour-gummy.woff2') format('woff2'); font-weight: 100 900; font-stretch: 100% 125%; font-display: swap; unicode-range: U+0-2B, U+2D, U+2F, U+3A-2017, U+201A-201B, U+201E-10FFFF; }
+@font-face { font-family: 'Figures'; src: url('/fonts/atkinson.woff2') format('woff2'); font-weight: 200 800; font-display: swap; unicode-range: U+2C, U+2E, U+30-39, U+2018-2019, U+201C-201D; size-adjust: 104%; }
+@font-face { font-family: 'Atkinson'; src: url('/fonts/atkinson.woff2') format('woff2'); font-weight: 200 800; font-display: swap; }
+@font-face { font-family: 'Atma Small'; src: url('/fonts/atma-small.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Atma'; src: url('/fonts/atma.woff2') format('woff2'); font-display: swap; }
+/* Stand-ins, as wide and as tall as the real fonts, so nothing jumps when those arrive: Arial on computers and iPhones, Roboto on Android, Liberation on Linux. */
+@font-face { font-family: 'Gummy Fallback'; src: local('Arial Rounded MT Bold'), local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'); size-adjust: 98%; ascent-override: 101.6%; descent-override: 30.2%; line-gap-override: 0%; }
+@font-face { font-family: 'Gummy Android'; src: local('Roboto Bold'), local('Roboto-Bold'), local('Roboto'); size-adjust: 105%; ascent-override: 94.9%; descent-override: 28.2%; line-gap-override: 0%; }
+@font-face { font-family: 'Atkinson Fallback'; src: local('Arial'), local('ArialMT'), local('Liberation Sans'); font-weight: 400; size-adjust: 98.6%; ascent-override: 99.8%; descent-override: 32%; line-gap-override: 0%; }
+@font-face { font-family: 'Atkinson Fallback'; src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'); font-weight: 600 800; size-adjust: 98%; ascent-override: 100.4%; descent-override: 32.2%; line-gap-override: 0%; }
+
+:root {
+  --gummy: 'Sour Gummy', 'Figures', 'Atma Small', 'Gummy Fallback', 'Gummy Android', system-ui, sans-serif;
+  --text: 'Atkinson', 'Atma Small', 'Atkinson Fallback', system-ui, sans-serif;
+  --bangla: 'Atma', 'Noto Sans Bengali', 'Kohinoor Bangla', sans-serif;
+  --bar: 0px;
+  --page: 1240px;
+}
+@media (min-width: 1500px) { :root { --page: 1560px; } }
+
+/* Text on earth is pale in both modes. Panels are dug rooms: dark at night, pale in the sun. */
+[data-mode='night'] {
+  color-scheme: dark;
+  --sky: linear-gradient(#0c1029, #1c2350 52%, #43366a 88%, #6a4a72);
+  --sky-top: #0c1029;
+  --sky-ink: #fdf3df;
+  --earth: #261822;
+  --tile: url('/art/scene/earth-night.avif');
+  --grass: url('/art/scene/grass-night.avif');
+  --ink: #f8ecd9;
+  --soft: #d5bfb2;
+  --line: #f8ecd92b;
+  --leaf: #b4dc78;
+  --warn: #ffbf66;
+  --room: #3b1f2a;
+  --room-lit: radial-gradient(120% 90% at 82% -12%, #a8562f80, #7a3a2c4d 38%, #3b1f2a00 72%);
+  --room-ink: #fbeeda;
+  --room-soft: #dcc0b0;
+  --room-line: #fbeeda2e;
+  --room-leaf: #b4dc78;
+  --room-warn: #ffbf66;
+  --rim: #75474c;
+  --field: #23121b;
+  --field-line: #a4797a;
+}
+[data-mode='day'] {
+  color-scheme: light;
+  --sky: linear-gradient(#6fc0e4, #9ddbee 55%, #d8f1ea);
+  --sky-top: #6fc0e4;
+  --sky-ink: #24324a;
+  --earth: #885738;
+  --tile: url('/art/scene/earth-day.avif');
+  --grass: url('/art/scene/grass-day.avif');
+  --ink: #fff8e8;
+  --soft: #ffeccd;
+  --line: #fff8e84d;
+  --leaf: #dff7a4;
+  --warn: #ffdf86;
+  --room: #fdeec6;
+  --room-lit: radial-gradient(120% 90% at 82% -12%, #fffdf0, #fff6d8a6 38%, #fdeec600 72%);
+  --room-ink: #3b1d1c;
+  --room-soft: #6d4737;
+  --room-line: #3b1d1c2b;
+  --room-leaf: #3f6d1c;
+  --room-warn: #9a4a08;
+  --rim: #6f4128;
+  --field: #fffaf0;
+  --field-line: #a4764f;
+}
+:root { --pink: #f58ea1; --pink-low: #c9566f; --pink-ink: #2c0e19; --sun: #ffc94a; }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--sky-top); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: 20px; scroll-padding-bottom: calc(var(--bar) + 20px); }
+body { margin: 0; background: var(--earth) var(--tile) 50% 0 / 480px 480px; color: var(--ink); font: 400 17px/1.5 var(--text); -webkit-tap-highlight-color: transparent; overflow-x: clip; }
+/* On a short page the earth grows, and the footer stays at the bottom of the window. */
+#root { min-height: 100svh; display: flex; flex-direction: column; }
+main { flex: 1; display: block; padding: 0 env(safe-area-inset-right) 48px env(safe-area-inset-left); }
+main:focus { outline: none; }
+img, svg { display: block; }
+img { max-width: 100%; height: auto; }
+h1, h2, h3, p, ul, ol, dl, dd, figure, fieldset, legend { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+fieldset { border: 0; min-width: 0; }
+h1, h2, h3 { font-family: var(--gummy); font-weight: 800; line-height: 1.02; letter-spacing: -0.005em; text-wrap: balance; }
+h1 { font-size: clamp(2.25rem, 1.6rem + 2.8vw, 3.75rem); }
+h2 { font-size: clamp(1.6rem, 1.35rem + 1.1vw, 2.25rem); }
+h3 { font-size: 1.25rem; line-height: 1.15; }
+p { text-wrap: pretty; }
+a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 3px; text-decoration-color: var(--pink); }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; background: none; border: 0; padding: 0; }
+[lang='bn'] { font-family: var(--bangla); line-height: 1; }
+b, strong { font-weight: 700; }
+.num { font-variant-numeric: tabular-nums; }
+:focus-visible { outline: 3px solid var(--sun); outline-offset: 3px; border-radius: 8px; }
+.room :focus-visible, .panel :focus-visible { outline-color: var(--room-ink); }
+::selection { background: var(--pink); color: var(--pink-ink); }
+
+.wrap { width: min(100% - 32px, var(--page)); margin-inline: auto; }
+.narrow { width: min(100% - 32px, 720px); margin-inline: auto; }
+.sr { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip { position: absolute; left: 12px; top: -70px; z-index: 30; background: var(--sun); color: #2c0e19; padding: 12px 18px; border-radius: 10px; font-weight: 700; }
+.skip:focus { top: 12px; }
+
+/* Buttons are cut from pink paper, with a darker edge you can press in. */
+.button { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 50px; padding: 9px 22px 11px; border-radius: 17px 20px 18px 21px / 20px 17px 21px 18px; background: var(--pink); color: var(--pink-ink); box-shadow: 0 4px 0 var(--pink-low); font: 750 1.16rem/1.1 var(--gummy); text-decoration: none; text-align: center; transition: transform .12s; }
+.button:hover { background: #ffa3b2; }
+.button:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--pink-low); }
+.button[aria-disabled='true'], .button:disabled { background: #a98a8c; box-shadow: 0 4px 0 #7d6165; cursor: not-allowed; }
+.button--plain { background: transparent; color: inherit; box-shadow: inset 0 0 0 2px currentColor; }
+.button--plain:hover { background: #ffffff1f; }
+.button--plain:active { transform: translateY(1px); box-shadow: inset 0 0 0 2px currentColor; }
+.button--small { min-height: 44px; padding: 7px 16px 9px; font-size: 1.02rem; }
+.link { background: none; border: 0; padding: 0; min-height: 44px; display: inline-flex; align-items: center; gap: 6px; font-weight: 600; text-decoration: underline 2px var(--pink); text-underline-offset: 4px; }
+
+/* The stripe of a sunflower seed is the pattern of the shop. */
+.stripe { height: 14px; background: #21151a repeating-linear-gradient(94deg, #0000 0 9px, #f5e8cd 9.6px 13.4px, #0000 14px 21px, #f5e8cd 21.6px 27px, #0000 27.6px 34px); }
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
